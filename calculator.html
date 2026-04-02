@@ -1,1 +1,87 @@
-<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>Calculator</title>\n    <style>\n        body { font-family: Arial, sans-serif; }\n        .calculator { max-width: 300px; margin: 0 auto; }\n        input[type="text"] { width: 100%; height: 40px; text-align: right; }\n        button { width: 25%; height: 60px; font-size: 20px; }\n    </style>\n</head>\n<body>\n    <div class="calculator">\n        <input type="text" id="display" disabled>\n        <div>\n            <button onclick="clearDisplay()">C</button>\n            <button onclick="appendToDisplay('7')">7</button>\n            <button onclick="appendToDisplay('8')">8</button>\n            <button onclick="appendToDisplay('9')">9</button>\n            <button onclick="appendToDisplay('/')">/</button>\n        </div>\n        <div>\n            <button onclick="appendToDisplay('4')">4</button>\n            <button onclick="appendToDisplay('5')">5</button>\n            <button onclick="appendToDisplay('6')">6</button>\n            <button onclick="appendToDisplay('*')">*</button>\n        </div>\n        <div>\n            <button onclick="appendToDisplay('1')">1</button>\n            <button onclick="appendToDisplay('2')">2</button>\n            <button onclick="appendToDisplay('3')">3</button>\n            <button onclick="appendToDisplay('-')">-</button>\n        </div>\n        <div>\n            <button onclick="appendToDisplay('0')">0</button>\n            <button onclick="calculate()">=</button>\n            <button onclick="appendToDisplay('+')">+</button>\n        </div>\n    </div>\n    <script>\n        function appendToDisplay(value) {\n            document.getElementById('display').value += value;\n        }\n        function clearDisplay() {\n            document.getElementById('display').value = '';\n        }\n        function calculate() {\n            const display = document.getElementById('display');\n            display.value = eval(display.value);\n        }\n    </script>\n</body>\n</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #calculator {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        input[type='text'] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #28a745;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div id="calculator">
+        <input type="text" id="result" disabled />
+        <div>
+            <button onclick="clearResult()">C</button>
+            <button onclick="appendToResult('7')">7</button>
+            <button onclick="appendToResult('8')">8</button>
+            <button onclick="appendToResult('9')">9</button>
+            <button onclick="appendToResult('/')">/</button>
+        </div>
+        <div>
+            <button onclick="appendToResult('4')">4</button>
+            <button onclick="appendToResult('5')">5</button>
+            <button onclick="appendToResult('6')">6</button>
+            <button onclick="appendToResult('*')">*</button>
+        </div>
+        <div>
+            <button onclick="appendToResult('1')">1</button>
+            <button onclick="appendToResult('2')">2</button>
+            <button onclick="appendToResult('3')">3</button>
+            <button onclick="appendToResult('-')">-</button>
+        </div>
+        <div>
+            <button onclick="appendToResult('0')">0</button>
+            <button onclick="calculateResult()">=</button>
+            <button onclick="appendToResult('+')">+</button>
+        </div>
+    </div>
+
+    <script>
+        function appendToResult(value) {
+            document.getElementById('result').value += value;
+        }
+        function clearResult() {
+            document.getElementById('result').value = '';
+        }
+        function calculateResult() {
+            const resultField = document.getElementById('result');
+            try {
+                resultField.value = eval(resultField.value);
+            } catch (error) {
+                resultField.value = 'Error';
+            }
+        }
+    </script>
+</body>
+</html>
