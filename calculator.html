@@ -1,87 +1,146 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculator</title>
+    <title>计算器</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
+            margin: 0;
         }
         #calculator {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-        input[type='text'] {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 320px;
             width: 100%;
-            padding: 10px;
-            margin-bottom: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
+            backdrop-filter: blur(10px);
+        }
+        #result {
+            width: calc(100% - 20px);
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            font-size: 24px;
+            text-align: right;
+            background: #f8f9fa;
+            color: #333;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
         }
         button {
-            padding: 10px;
-            margin: 5px;
-            font-size: 16px;
+            padding: 20px;
+            font-size: 20px;
+            font-weight: bold;
             cursor: pointer;
             border: none;
-            border-radius: 5px;
-            background-color: #28a745;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #28a745, #20c997);
             color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .clear {
+            background: linear-gradient(145deg, #dc3545, #fd7e14);
+        }
+        .clear:hover {
+            background: linear-gradient(145deg, #c82333, #e8590c);
+        }
+        .equals {
+            background: linear-gradient(145deg, #007bff, #6610f2);
+        }
+        .equals:hover {
+            background: linear-gradient(145deg, #0056b3, #5a0fc8);
         }
     </style>
 </head>
 <body>
     <div id="calculator">
         <input type="text" id="result" disabled />
-        <div>
-            <button onclick="clearResult()">C</button>
+        <div class="buttons">
+            <button onclick="clearResult()" class="clear">C</button>
+            <button onclick="deleteLast()">DEL</button>
             <button onclick="appendToResult('7')">7</button>
+            <button onclick="appendToResult('/')">/</button>
             <button onclick="appendToResult('8')">8</button>
             <button onclick="appendToResult('9')">9</button>
-            <button onclick="appendToResult('/')">/</button>
-        </div>
-        <div>
+            <button onclick="appendToResult('*')">*</button>
             <button onclick="appendToResult('4')">4</button>
             <button onclick="appendToResult('5')">5</button>
             <button onclick="appendToResult('6')">6</button>
-            <button onclick="appendToResult('*')">*</button>
-        </div>
-        <div>
+            <button onclick="appendToResult('-')">-</button>
             <button onclick="appendToResult('1')">1</button>
             <button onclick="appendToResult('2')">2</button>
             <button onclick="appendToResult('3')">3</button>
-            <button onclick="appendToResult('-')">-</button>
-        </div>
-        <div>
-            <button onclick="appendToResult('0')">0</button>
-            <button onclick="calculateResult()">=</button>
             <button onclick="appendToResult('+')">+</button>
+            <button onclick="appendToResult('0')">0</button>
+            <button onclick="appendToResult('.')">.</button>
+            <button onclick="calculateResult()" class="equals">=</button>
         </div>
     </div>
 
     <script>
+        const resultField = document.getElementById('result');
+
         function appendToResult(value) {
-            document.getElementById('result').value += value;
+            resultField.value += value;
         }
+
         function clearResult() {
-            document.getElementById('result').value = '';
+            resultField.value = '';
         }
+
+        function deleteLast() {
+            resultField.value = resultField.value.slice(0, -1);
+        }
+
         function calculateResult() {
-            const resultField = document.getElementById('result');
             try {
-                resultField.value = eval(resultField.value);
+                // 简单的验证：只允许数字、运算符、小数点
+                const expr = resultField.value.replace(/[^0-9+\-*/.()]/g, '');
+                if (expr !== resultField.value) {
+                    throw new Error('Invalid characters');
+                }
+                resultField.value = eval(expr);
             } catch (error) {
-                resultField.value = 'Error';
+                resultField.value = '错误';
             }
         }
+
+        // 键盘支持
+        document.addEventListener('keydown', function(event) {
+            const key = event.key;
+            if (key >= '0' && key <= '9') {
+                appendToResult(key);
+            } else if (key === '+' || key === '-' || key === '*' || key === '/' || key === '.') {
+                appendToResult(key);
+            } else if (key === 'Enter' || key === '=') {
+                calculateResult();
+            } else if (key === 'Backspace') {
+                deleteLast();
+            } else if (key === 'Escape' || key === 'c' || key === 'C') {
+                clearResult();
+            }
+        });
     </script>
 </body>
 </html>
